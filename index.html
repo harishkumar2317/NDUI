@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NammaDevs — Open-Source Collaboration Platform</title>
   <meta name="description" content="Connecting open-source project owners with the right developers through skill-based collaboration, intelligent matching, and meaningful contributions." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f2328'/%3E%3Cpath d='M9 28V12L17.5 24.5V12' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M22.5 12H26.5C30.1 12 32.5 14.9 32.5 20C32.5 25.1 30.1 28 26.5 28H22.5V12Z' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='17.5' cy='28' r='1.8' fill='%230969da'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f2328'/%3E%3Cpath d='M9 28V12L17.5 24.5V12' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M22.5 12H26.5C30.1 12 32.5 14.9 32.5 20C32.5 25.1 30.1 28 26.5 28H22.5V12Z' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='17.5' cy='28' r='1.8' fill='%23D2F24B'/%3E%3C/svg%3E" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script>
     (function () {
@@ -23,7 +23,7 @@
         var p = JSON.parse(raw);
         var root = document.documentElement;
         if (p.theme === 'light' || p.theme === 'dark') root.setAttribute('data-user-theme', p.theme);
-        if (p.accent && p.accent !== 'blue') root.setAttribute('data-accent', p.accent);
+        if (p.accent && p.accent !== 'violet') root.setAttribute('data-accent', p.accent);
         if (p.density) root.setAttribute('data-density', p.density);
         if (p.reducedMotion) root.setAttribute('data-motion', 'reduced');
       } catch (_) {}
@@ -32,152 +32,161 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
-    /* Default Light theme tokens */
+    /* Default Light theme tokens — Jolly Sprouts palette (Violet + Lime + Lavender) */
     :root {
-      --background: #f6f8fa;
-      --content: #eef2f6;
-      --card: #ffffff;
-      --sidebar: #f0f3f7;
-      --border: #d0d7de;
-      --card-border: #d8dee4;
-      --foreground: #1f2328;
-      --muted-foreground: #59636e;
-      --placeholder: #818b98;
-      --primary: #0969da;
-      --primary-foreground: #ffffff;
-      --secondary: #ffffff;
-      --secondary-foreground: #1f2328;
-      --accent: #0969da;
-      --link: #0969da;
-      --success: #1a7f37;
-      --warning: #9a6700;
-      --error: #cf222e;
-      --chart-1: #0969da;
-      --chart-2: #1a7f37;
-      --chart-3: #bf8700;
-      --chart-4: #cf222e;
-      --chart-5: #0e7490;
-      --chart-6: #4b5563;
+      --background: #F0E9FF;
+      --content: #E6DBFC;
+      --card: #FAF7FF;
+      --sidebar: #EDE6FE;
+      --border: #CFC0F7;
+      --card-border: #DED3FB;
+      --foreground: #5B34B5;
+      --muted-foreground: #6B4EC9;
+      --placeholder: #9685D6;
+      --primary: #5B34B5;
+      --primary-foreground: #D2F24B;
+      --secondary: #FAF7FF;
+      --secondary-foreground: #5B34B5;
+      --accent: #D2F24B;
+      --link: #5B34B5;
+      --success: #4C6B14;
+      --warning: #7A5BD6;
+      --error: #3A1F7A;
+      --chart-1: #5B34B5;
+      --chart-2: #4C6B14;
+      --chart-3: #6B4EC9;
+      --chart-4: #3A1F7A;
+      --chart-5: #7A5BD6;
+      --chart-6: #54611E;
       color-scheme: light;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-user-theme="light"]) {
-        --background: #0d1117;
-        --content: #161b22;
-        --card: #151b23;
-        --sidebar: #0d1117;
-        --border: #30363d;
-        --card-border: #2a313a;
-        --foreground: #e6edf3;
-        --muted-foreground: #9198a1;
-        --placeholder: #6e7681;
-        --primary: #2f81f7;
-        --primary-foreground: #ffffff;
-        --secondary: #21262d;
-        --secondary-foreground: #e6edf3;
-        --accent: #2f81f7;
-        --link: #4493f8;
-        --success: #3fb950;
-        --warning: #d29922;
-        --error: #f85149;
-        --chart-1: #2f81f7;
-        --chart-2: #3fb950;
-        --chart-3: #d29922;
-        --chart-4: #f85149;
-        --chart-5: #22d3ee;
-        --chart-6: #9ca3af;
+        --background: #150E2E;
+        --content: #1F1542;
+        --card: #1C1339;
+        --sidebar: #150E2E;
+        --border: #3B2B73;
+        --card-border: #2F2259;
+        --foreground: #F0E9FF;
+        --muted-foreground: #A99AE6;
+        --placeholder: #7E6EC7;
+        --primary: #6D4BD4;
+        --primary-foreground: #D2F24B;
+        --secondary: #241A4A;
+        --secondary-foreground: #F0E9FF;
+        --accent: #D2F24B;
+        --link: #D2F24B;
+        --success: #D2F24B;
+        --warning: #9D86F5;
+        --error: #C4B5FD;
+        --chart-1: #5B34B5;
+        --chart-2: #4C6B14;
+        --chart-3: #6B4EC9;
+        --chart-4: #3A1F7A;
+        --chart-5: #7A5BD6;
+        --chart-6: #54611E;
         color-scheme: dark;
       }
     }
 
     html[data-user-theme="light"] {
-      --background: #f6f8fa;
-      --content: #eef2f6;
-      --card: #ffffff;
-      --sidebar: #f0f3f7;
-      --border: #d0d7de;
-      --card-border: #d8dee4;
-      --foreground: #1f2328;
-      --muted-foreground: #59636e;
-      --placeholder: #818b98;
-      --primary: #0969da;
-      --primary-foreground: #ffffff;
-      --secondary: #ffffff;
-      --secondary-foreground: #1f2328;
-      --accent: #0969da;
-      --link: #0969da;
-      --success: #1a7f37;
-      --warning: #9a6700;
-      --error: #cf222e;
-      --chart-1: #0969da;
-      --chart-2: #1a7f37;
-      --chart-3: #bf8700;
-      --chart-4: #cf222e;
-      --chart-5: #0e7490;
-      --chart-6: #4b5563;
+      --background: #F0E9FF;
+      --content: #E6DBFC;
+      --card: #FAF7FF;
+      --sidebar: #EDE6FE;
+      --border: #CFC0F7;
+      --card-border: #DED3FB;
+      --foreground: #5B34B5;
+      --muted-foreground: #6B4EC9;
+      --placeholder: #9685D6;
+      --primary: #5B34B5;
+      --primary-foreground: #D2F24B;
+      --secondary: #FAF7FF;
+      --secondary-foreground: #5B34B5;
+      --accent: #D2F24B;
+      --link: #5B34B5;
+      --success: #4C6B14;
+      --warning: #7A5BD6;
+      --error: #3A1F7A;
+      --chart-1: #5B34B5;
+      --chart-2: #4C6B14;
+      --chart-3: #6B4EC9;
+      --chart-4: #3A1F7A;
+      --chart-5: #7A5BD6;
+      --chart-6: #54611E;
       color-scheme: light;
     }
 
     html[data-user-theme="dark"] {
-      --background: #0d1117;
-      --content: #161b22;
-      --card: #151b23;
-      --sidebar: #0d1117;
-      --border: #30363d;
-      --card-border: #2a313a;
-      --foreground: #e6edf3;
-      --muted-foreground: #9198a1;
-      --placeholder: #6e7681;
-      --primary: #2f81f7;
-      --primary-foreground: #ffffff;
-      --secondary: #21262d;
-      --secondary-foreground: #e6edf3;
-      --accent: #2f81f7;
-      --link: #4493f8;
-      --success: #3fb950;
-      --warning: #d29922;
-      --error: #f85149;
-      --chart-1: #2f81f7;
-      --chart-2: #3fb950;
-      --chart-3: #d29922;
-      --chart-4: #f85149;
-      --chart-5: #22d3ee;
-      --chart-6: #9ca3af;
+      --background: #150E2E;
+      --content: #1F1542;
+      --card: #1C1339;
+      --sidebar: #150E2E;
+      --border: #3B2B73;
+      --card-border: #2F2259;
+      --foreground: #F0E9FF;
+      --muted-foreground: #A99AE6;
+      --placeholder: #7E6EC7;
+      --primary: #6D4BD4;
+      --primary-foreground: #D2F24B;
+      --secondary: #241A4A;
+      --secondary-foreground: #F0E9FF;
+      --accent: #D2F24B;
+      --link: #D2F24B;
+      --success: #D2F24B;
+      --warning: #9D86F5;
+      --error: #C4B5FD;
+      --chart-1: #5B34B5;
+      --chart-2: #4C6B14;
+      --chart-3: #6B4EC9;
+      --chart-4: #3A1F7A;
+      --chart-5: #7A5BD6;
+      --chart-6: #54611E;
       color-scheme: dark;
     }
 
-    /* User-selected accent color palettes (works in Light, Dark, and System OS Light/Dark) */
-    :root[data-accent="emerald"],
-    :root[data-user-theme="light"][data-accent="emerald"] {
-      --primary: #15803d; --link: #15803d; --accent: #15803d; --primary-foreground: #ffffff;
+    /* Brand accent options — Jolly Sprouts palette (Violet default / Lime / Lavender) */
+    :root[data-accent="lime"],
+    :root[data-user-theme="light"][data-accent="lime"] {
+      --primary: #D2F24B; --link: #5B34B5; --accent: #D2F24B; --primary-foreground: #5B34B5;
     }
-    :root[data-user-theme="dark"][data-accent="emerald"] {
-      --primary: #2ea043; --link: #3fb950; --accent: #2ea043; --primary-foreground: #ffffff;
+    :root[data-user-theme="dark"][data-accent="lime"] {
+      --primary: #D2F24B; --link: #D2F24B; --accent: #D2F24B; --primary-foreground: #5B34B5;
     }
-    :root[data-accent="slate"],
-    :root[data-user-theme="light"][data-accent="slate"] {
-      --primary: #334155; --link: #0f766e; --accent: #334155; --primary-foreground: #ffffff;
+    :root[data-accent="lavender"],
+    :root[data-user-theme="light"][data-accent="lavender"] {
+      --primary: #F0E9FF; --link: #5B34B5; --accent: #F0E9FF; --primary-foreground: #5B34B5;
     }
-    :root[data-user-theme="dark"][data-accent="slate"] {
-      --primary: #e2e8f0; --link: #5eead4; --accent: #e2e8f0; --primary-foreground: #0f172a;
-    }
-    :root[data-accent="amber"],
-    :root[data-user-theme="light"][data-accent="amber"] {
-      --primary: #b45309; --link: #b45309; --accent: #b45309; --primary-foreground: #ffffff;
-    }
-    :root[data-user-theme="dark"][data-accent="amber"] {
-      --primary: #d97706; --link: #f59e0b; --accent: #d97706; --primary-foreground: #ffffff;
+    :root[data-user-theme="dark"][data-accent="lavender"] {
+      --primary: #F0E9FF; --link: #D2F24B; --accent: #F0E9FF; --primary-foreground: #5B34B5;
     }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-user-theme="light"])[data-accent="emerald"] {
-        --primary: #2ea043; --link: #3fb950; --accent: #2ea043; --primary-foreground: #ffffff;
+      :root:not([data-user-theme="light"])[data-accent="lime"] {
+        --primary: #D2F24B; --link: #D2F24B; --accent: #D2F24B; --primary-foreground: #5B34B5;
       }
-      :root:not([data-user-theme="light"])[data-accent="slate"] {
-        --primary: #e2e8f0; --link: #5eead4; --accent: #e2e8f0; --primary-foreground: #0f172a;
+      :root:not([data-user-theme="light"])[data-accent="lavender"] {
+        --primary: #F0E9FF; --link: #D2F24B; --accent: #F0E9FF; --primary-foreground: #5B34B5;
       }
-      :root:not([data-user-theme="light"])[data-accent="amber"] {
-        --primary: #d97706; --link: #f59e0b; --accent: #d97706; --primary-foreground: #ffffff;
+    }
+    /* Readability guards: light palette accents keep violet text on light surfaces */
+    html[data-user-theme="light"][data-accent="lime"] .badge-primary,
+    html[data-user-theme="light"][data-accent="lavender"] .badge-primary,
+    html[data-user-theme="light"][data-accent="lime"] .text-\[var\(--primary\)\],
+    html[data-user-theme="light"][data-accent="lavender"] .text-\[var\(--primary\)\],
+    html[data-user-theme="light"][data-accent="lime"] .icon-tile-primary,
+    html[data-user-theme="light"][data-accent="lavender"] .icon-tile-primary {
+      color: #5B34B5;
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-user-theme="dark"])[data-accent="lime"] .badge-primary,
+      :root:not([data-user-theme="dark"])[data-accent="lavender"] .badge-primary,
+      :root:not([data-user-theme="dark"])[data-accent="lime"] .text-\[var\(--primary\)\],
+      :root:not([data-user-theme="dark"])[data-accent="lavender"] .text-\[var\(--primary\)\],
+      :root:not([data-user-theme="dark"])[data-accent="lime"] .icon-tile-primary,
+      :root:not([data-user-theme="dark"])[data-accent="lavender"] .icon-tile-primary {
+        color: #5B34B5;
       }
     }
 
@@ -378,6 +387,7 @@
     .btn-primary {
       background-color: var(--primary);
       color: var(--primary-foreground);
+      border: 1px solid color-mix(in srgb, var(--foreground) 35%, transparent);
       transition: opacity 140ms ease, transform 100ms ease;
     }
     .btn-primary:hover { opacity: 0.91; }
@@ -694,7 +704,7 @@
           <svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M9 28V12L17.5 24.5V12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M22.5 12H26.5C30.1 12 32.5 14.9 32.5 20C32.5 25.1 30.1 28 26.5 28H22.5V12Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="17.5" cy="28" r="1.9" fill="var(--primary)"/>
+            <circle cx="17.5" cy="28" r="1.9" fill="var(--accent)"/>
           </svg>
         </div>
       `;
@@ -717,7 +727,7 @@
         customSkills: [], // User-entered technical skills preserved globally across platform
         settings: {
           theme: 'system',
-          accent: 'blue',
+          accent: 'violet',
           density: 'comfortable',
           reducedMotion: false,
           matchMode: 'collaborator',
@@ -745,7 +755,7 @@
           website: 'https://arjun.dev',
           twitter: 'arjun_codes',
           avatarUrl: '',
-          avatarStyle: 'ocean',
+          avatarStyle: 'violet',
           avatarStyleCustom: false,
           role: 'Developer',
           githubConnected: true,
@@ -1083,7 +1093,7 @@
       profileEditing: false,
       profileEditTab: 'overview',
       avatarDraftUrl: '',
-      avatarDraftStyle: 'ocean',
+      avatarDraftStyle: 'violet',
       avatarDraftTouched: false
     };
 
@@ -1244,16 +1254,16 @@
       const p = readSavedPrefs();
       if (!p) return;
       if (['system', 'light', 'dark'].includes(p.theme)) state.settings.theme = p.theme;
-      if (['blue', 'emerald', 'slate', 'amber'].includes(p.accent)) state.settings.accent = p.accent;
+      if (['violet', 'lime', 'lavender'].includes(p.accent)) state.settings.accent = p.accent;
       if (['comfortable', 'compact'].includes(p.density)) state.settings.density = p.density;
       if (typeof p.reducedMotion === 'boolean') state.settings.reducedMotion = p.reducedMotion;
       syncAvatarStyleWithAccent();
     }
 
-    const ACCENT_AVATAR_MAP = { blue: 'ocean', emerald: 'emerald', slate: 'slate', amber: 'amber' };
+    const ACCENT_AVATAR_MAP = { violet: 'violet', lime: 'lime', lavender: 'lavender' };
 
     /* Keeps the default profile image in step with the selected accent
-       (Ocean Blue -> Ocean, Emerald -> Emerald, ...) until the user
+       (Violet -> Violet, Lime -> Lime, ...) until the user
        explicitly picks their own avatar style in Edit Profile. */
     function syncAvatarStyleWithAccent() {
       if (state.currentUser.avatarStyleCustom) return;
@@ -1272,7 +1282,7 @@
       const s = state.settings;
       if (s.theme === 'system') root.removeAttribute('data-user-theme');
       else root.setAttribute('data-user-theme', s.theme);
-      if (s.accent === 'blue') root.removeAttribute('data-accent');
+      if (s.accent === 'violet') root.removeAttribute('data-accent');
       else root.setAttribute('data-accent', s.accent);
       root.setAttribute('data-density', s.density);
       root.setAttribute('data-motion', s.reducedMotion ? 'reduced' : 'full');
@@ -1284,7 +1294,7 @@
     function setAccent(accent) {
       state.settings.accent = accent;
       syncAvatarStyleWithAccent();
-      toast(`Accent color set to ${accent === 'blue' ? 'Ocean Blue' : accent.charAt(0).toUpperCase() + accent.slice(1)}.`, 'info');
+      toast(`Accent color set to ${accent.charAt(0).toUpperCase() + accent.slice(1)}.`, 'info');
       render();
     }
 
@@ -1450,17 +1460,16 @@
     }
 
     const AVATAR_PRESETS = {
-      ocean: { label: 'Ocean', bg: 'linear-gradient(135deg, #0969da 0%, #0e7490 100%)', fg: '#ffffff' },
-      emerald: { label: 'Emerald', bg: 'linear-gradient(135deg, #15803d 0%, #0f766e 100%)', fg: '#ffffff' },
-      slate: { label: 'Slate', bg: 'linear-gradient(135deg, #334155 0%, #1e293b 100%)', fg: '#f8fafc' },
-      amber: { label: 'Amber', bg: 'linear-gradient(135deg, #b45309 0%, #c2410c 100%)', fg: '#ffffff' },
-      portrait: { label: 'Dev Portrait', bg: 'linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%)', fg: '#ffffff', svg: '<svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><defs><linearGradient id="avp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0969da"/></linearGradient></defs><rect width="64" height="64" fill="url(#avp)"/><circle cx="32" cy="24" r="11" fill="#fde68a"/><path d="M21 22c0-7 5-12 11-12s11 5 11 12c-3-3-7-4-11-4s-8 1-11 4Z" fill="#1e293b"/><rect x="24" y="22" width="7" height="4.5" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/><rect x="33" y="22" width="7" height="4.5" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/><line x1="31" y1="24" x2="33" y2="24" stroke="#1e293b" stroke-width="1.8"/><path d="M12 60c2-12 10-19 20-19s18 7 20 19" fill="#0f172a"/><path d="M25 46l7 7 7-7" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-      coder: { label: 'Terminal', bg: 'linear-gradient(135deg, #0f172a 0%, #1f2937 100%)', fg: '#38bdf8', svg: '<svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect width="64" height="64" fill="#0f172a"/><rect x="10" y="14" width="44" height="36" rx="8" fill="#1e293b" stroke="#334155" stroke-width="2"/><path d="M20 28l7 6-7 6" fill="none" stroke="#3fb950" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="31" y1="40" x2="43" y2="40" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/></svg>' }
+      violet: { label: 'Violet', bg: 'linear-gradient(135deg, #5B34B5 0%, #7A5BD6 100%)', fg: '#D2F24B' },
+      lime: { label: 'Lime', bg: 'linear-gradient(135deg, #D2F24B 0%, #A8C93A 100%)', fg: '#5B34B5' },
+      lavender: { label: 'Lavender', bg: 'linear-gradient(135deg, #F0E9FF 0%, #C9B8F5 100%)', fg: '#5B34B5' },
+      portrait: { label: 'Dev Portrait', bg: 'linear-gradient(135deg, #7A5BD6 0%, #5B34B5 100%)', fg: '#F0E9FF', svg: '<svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><defs><linearGradient id="avp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7A5BD6"/><stop offset="100%" stop-color="#5B34B5"/></linearGradient></defs><rect width="64" height="64" fill="url(#avp)"/><circle cx="32" cy="24" r="11" fill="#F0E9FF"/><path d="M21 22c0-7 5-12 11-12s11 5 11 12c-3-3-7-4-11-4s-8 1-11 4Z" fill="#3A1F7A"/><rect x="24" y="22" width="7" height="4.5" rx="2" fill="none" stroke="#3A1F7A" stroke-width="1.8"/><rect x="33" y="22" width="7" height="4.5" rx="2" fill="none" stroke="#3A1F7A" stroke-width="1.8"/><line x1="31" y1="24" x2="33" y2="24" stroke="#3A1F7A" stroke-width="1.8"/><path d="M12 60c2-12 10-19 20-19s18 7 20 19" fill="#D2F24B"/><path d="M25 46l7 7 7-7" fill="none" stroke="#5B34B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+      coder: { label: 'Terminal', bg: 'linear-gradient(135deg, #150E2E 0%, #2A1A5E 100%)', fg: '#D2F24B', svg: '<svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true"><rect width="64" height="64" fill="#150E2E"/><rect x="10" y="14" width="44" height="36" rx="8" fill="#1F1542" stroke="#5B34B5" stroke-width="2"/><path d="M20 28l7 6-7 6" fill="none" stroke="#D2F24B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="31" y1="40" x2="43" y2="40" stroke="#7A5BD6" stroke-width="3.2" stroke-linecap="round"/></svg>' }
     };
 
     function renderUserAvatar(profile, sizeClass = 'w-8 h-8', roundedClass = 'rounded-full', textClass = 'text-xs', extraClass = '') {
       const url = profile && profile.avatarUrl;
-      const styleKey = (profile && profile.avatarStyle) || 'ocean';
+      const styleKey = (profile && profile.avatarStyle) || 'violet';
       const preset = AVATAR_PRESETS[styleKey];
       const handle = (profile && (profile.displayName || profile.githubId)) || 'ND';
       if (url) {
@@ -1513,7 +1522,7 @@
 
     function clearAvatarDraftPhoto() {
       ui.avatarDraftUrl = '';
-      selectAvatarPreset(ui.avatarDraftStyle || 'ocean');
+      selectAvatarPreset(ui.avatarDraftStyle || 'violet');
     }
     function statusBadgeClass(st) {
       if (st === 'Early Stage') return 'badge-warning';
@@ -2415,7 +2424,7 @@
                 <div class="relative shrink-0" id="profileMenuWrapper">
                   <button type="button" onclick="toggleProfileMenu()" aria-label="Open account menu" class="group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 hover:bg-[var(--content)] transition-colors focus:outline-none">
                     <div class="relative">
-                      ${isAdmin ? `<span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shadow-sm" style="background-color: var(--warning); color: #1f2328;">ND</span>` : renderUserAvatar(user, 'w-8 h-8', 'rounded-full', 'text-xs')}
+                      ${isAdmin ? `<span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold shadow-sm" style="background-color: var(--warning); color: #150E2E;">ND</span>` : renderUserAvatar(user, 'w-8 h-8', 'rounded-full', 'text-xs')}
                       <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2" style="background-color: var(--success); border-color: var(--background);"></span>
                     </div>
                     <div class="hidden sm:block text-left leading-tight">
@@ -2427,7 +2436,7 @@
 
                   <div id="profileMenu" class="hidden absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] surface-card rounded-2xl shadow-xl overflow-hidden z-50 animate-in">
                     <div class="p-4 flex items-center gap-3 border-b border-[var(--border)] bg-[var(--content)]/50">
-                      <div class="w-10 h-10 shrink-0">${isAdmin ? `<span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold shadow-sm" style="background-color: var(--warning); color: #1f2328;">ND</span>` : renderUserAvatar(user, 'w-10 h-10', 'rounded-full', 'text-sm')}</div>
+                      <div class="w-10 h-10 shrink-0">${isAdmin ? `<span class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold shadow-sm" style="background-color: var(--warning); color: #150E2E;">ND</span>` : renderUserAvatar(user, 'w-10 h-10', 'rounded-full', 'text-sm')}</div>
                       <div class="min-w-0 flex-1">
                         <div class="font-semibold text-sm text-[var(--foreground)] truncate">${isAdmin ? 'NammaDevs Moderator' : escapeHtml(user.displayName)}</div>
                         <div class="text-xs text-[var(--muted-foreground)] truncate">${isAdmin ? escapeHtml(ui.adminEmailDraft) : '@' + escapeHtml(user.githubId)}</div>
@@ -3427,7 +3436,7 @@
               <!-- Profile Photo Editor -->
               <div class="flex flex-col sm:flex-row items-start gap-5 pb-4 border-b border-[var(--border)]">
                 <div id="editAvatarPreview" class="shrink-0">
-                  ${renderUserAvatar({ githubId: u.githubId, displayName: u.displayName, avatarUrl: ui.avatarDraftUrl || u.avatarUrl, avatarStyle: ui.avatarDraftStyle || u.avatarStyle || 'ocean' }, 'w-20 h-20', 'rounded-2xl', 'text-2xl', 'border-2 border-[var(--border)]')}
+                  ${renderUserAvatar({ githubId: u.githubId, displayName: u.displayName, avatarUrl: ui.avatarDraftUrl || u.avatarUrl, avatarStyle: ui.avatarDraftStyle || u.avatarStyle || 'violet' }, 'w-20 h-20', 'rounded-2xl', 'text-2xl', 'border-2 border-[var(--border)]')}
                 </div>
                 <div class="flex-1 min-w-0 space-y-2.5 w-full">
                   <div class="text-xs font-medium">Profile Photo</div>
@@ -3441,7 +3450,7 @@
                   </div>
                   <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1">
                     ${Object.entries(AVATAR_PRESETS).map(([key, p]) => `
-                      <button type="button" data-avatar-preset="${key}" onclick="selectAvatarPreset('${key}')" class="rounded-xl p-1.5 border transition-all flex flex-col items-center gap-1 text-xs ${(ui.avatarDraftStyle || u.avatarStyle || 'ocean') === key && !ui.avatarDraftUrl ? 'badge-primary ring-2 ring-[var(--primary)]/30' : 'surface-subtle hover:border-[var(--foreground)]/30'}">
+                      <button type="button" data-avatar-preset="${key}" onclick="selectAvatarPreset('${key}')" class="rounded-xl p-1.5 border transition-all flex flex-col items-center gap-1 text-xs ${(ui.avatarDraftStyle || u.avatarStyle || 'violet') === key && !ui.avatarDraftUrl ? 'badge-primary ring-2 ring-[var(--primary)]/30' : 'surface-subtle hover:border-[var(--foreground)]/30'}">
                         <span class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center text-[10px] font-bold shrink-0" style="background:${p.bg}; color:${p.fg};">${p.svg || initials(u.githubId)}</span>
                         <span class="w-full text-center truncate">${p.label}</span>
                       </button>
@@ -3531,7 +3540,7 @@
     function openProfileEditTab() {
       ui.profileEditTab = 'edit';
       ui.avatarDraftUrl = state.currentUser.avatarUrl || '';
-      ui.avatarDraftStyle = state.currentUser.avatarStyle || 'ocean';
+      ui.avatarDraftStyle = state.currentUser.avatarStyle || 'violet';
       ui.avatarDraftTouched = false;
       render();
     }
@@ -3556,7 +3565,7 @@
       u.preferredReqType = document.getElementById('pfPrefReq').value;
       u.preferredStatus = document.getElementById('pfPrefStage').value;
       u.avatarUrl = ui.avatarDraftUrl || '';
-      u.avatarStyle = ui.avatarDraftStyle || 'ocean';
+      u.avatarStyle = ui.avatarDraftStyle || 'violet';
       if (ui.avatarDraftTouched) u.avatarStyleCustom = true;
       ui.avatarDraftTouched = false;
       syncCurrentUserToDirectory();
@@ -3683,13 +3692,12 @@
               <div class="text-xs font-medium">Accent Color</div>
               <div class="flex flex-wrap gap-2">
                 ${[
-                  { id: 'blue', label: 'Ocean Blue', swatch: '#0969da' },
-                  { id: 'emerald', label: 'Emerald', swatch: '#15803d' },
-                  { id: 'slate', label: 'Slate', swatch: '#334155' },
-                  { id: 'amber', label: 'Amber Copper', swatch: '#b45309' }
+                  { id: 'violet', label: 'Violet', swatch: '#5B34B5' },
+                  { id: 'lime', label: 'Lime', swatch: '#D2F24B' },
+                  { id: 'lavender', label: 'Lavender', swatch: '#F0E9FF' }
                 ].map(c => `
                   <button type="button" onclick="setAccent('${c.id}')" class="rounded-full px-3 py-1.5 text-xs font-medium border flex items-center gap-2 ${s.accent === c.id ? 'badge-primary' : 'surface-subtle hover:border-[var(--foreground)]/30'}">
-                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${c.swatch};"></span>${c.label}
+                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${c.swatch}; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 30%, transparent);"></span>${c.label}
                   </button>
                 `).join('')}
               </div>
