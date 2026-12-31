@@ -214,27 +214,48 @@
     .surface-card {
       background-color: var(--card);
       border: 1px solid var(--card-border, var(--border));
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 55%, transparent) inset,
+        0 1px 2px color-mix(in srgb, var(--primary) 5%, transparent),
+        0 12px 28px -22px color-mix(in srgb, var(--primary) 30%, transparent);
     }
     .surface-subtle {
       background-color: var(--content);
       border: 1px solid var(--border);
     }
     .surface-header {
-      background-color: color-mix(in srgb, var(--background) 90%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background-color: color-mix(in srgb, var(--background) 86%, transparent);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-bottom: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+      box-shadow: 0 1px 0 color-mix(in srgb, #ffffff 45%, transparent);
     }
 
-    /* Ambient atmospheric landing/auth backdrop */
+    /* Ambient atmospheric landing/auth backdrop — Jolly Sprouts mesh */
     .auth-bg-scene {
       position: relative;
       overflow-x: clip;
       background-color: var(--background);
       background-image:
-        radial-gradient(ellipse 65% 50% at 8% 6%, color-mix(in srgb, var(--primary) 13%, transparent) 0%, transparent 62%),
-        radial-gradient(ellipse 52% 45% at 94% 85%, color-mix(in srgb, var(--success) 12%, transparent) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 34% at 82% 14%, color-mix(in srgb, var(--chart-5) 10%, transparent) 0%, transparent 58%);
+        radial-gradient(ellipse 70% 55% at 6% 4%, color-mix(in srgb, var(--primary) 24%, transparent) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 96% 88%, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 62%),
+        radial-gradient(ellipse 42% 38% at 84% 10%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 46% 40% at 12% 92%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--background) 88%, var(--primary) 12%) 0%, var(--background) 46%, color-mix(in srgb, var(--background) 92%, var(--primary) 8%) 100%);
+    }
+    /* Fine engineering grid over the mesh — adds depth & a "builder" feel */
+    .auth-bg-scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--primary) 7%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--primary) 7%, transparent) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 100% 78% at 50% 34%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 100% 78% at 50% 34%, #000 0%, transparent 78%);
+      opacity: 0.75;
     }
     .auth-bg-layer {
       position: fixed;
@@ -255,29 +276,66 @@
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(18px, -14px, 0) scale(1.05); }
     }
+    @keyframes authOrbDrift2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-22px, 16px, 0) scale(1.07); }
+    }
     .auth-bg-orb {
       position: absolute;
       border-radius: 9999px;
       filter: blur(80px);
-      opacity: 0.45;
+      opacity: 0.5;
       animation: authOrbDrift 20s ease-in-out infinite alternate;
     }
     .auth-bg-orb-1 {
-      width: 420px; height: 420px; top: -140px; left: -110px;
-      background: color-mix(in srgb, var(--primary) 30%, transparent);
+      width: 460px; height: 460px; top: -150px; left: -120px;
+      background: color-mix(in srgb, var(--primary) 42%, transparent);
     }
     .auth-bg-orb-2 {
-      width: 380px; height: 380px; bottom: -130px; right: -90px;
-      background: color-mix(in srgb, var(--success) 26%, transparent);
+      width: 400px; height: 400px; bottom: -140px; right: -100px;
+      background: color-mix(in srgb, var(--primary) 26%, transparent);
+      animation: authOrbDrift2 24s ease-in-out infinite alternate;
       animation-delay: -7s;
+    }
+    .auth-bg-orb-3 {
+      width: 300px; height: 300px; top: 46%; right: 18%;
+      background: color-mix(in srgb, var(--accent) 34%, transparent);
+      opacity: 0.34;
+      filter: blur(90px);
+      animation: authOrbDrift 28s ease-in-out infinite alternate-reverse;
+      animation-delay: -12s;
+    }
+    /* Soft top-edge glow strip under the header */
+    .auth-top-glow {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 220px;
+      pointer-events: none;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 12%, transparent) 0%, transparent 100%);
     }
 
     .auth-glass-card {
-      background-color: color-mix(in srgb, var(--card) 94%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid color-mix(in srgb, var(--foreground) 10%, var(--card-border, var(--border)));
-      box-shadow: 0 2px 10px color-mix(in srgb, var(--foreground) 4%, transparent), 0 20px 44px -22px color-mix(in srgb, var(--foreground) 16%, transparent);
+      background:
+        linear-gradient(180deg,
+          color-mix(in srgb, var(--card) 97%, var(--primary) 3%) 0%,
+          color-mix(in srgb, var(--card) 96%, var(--primary) 4%) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--card-border, var(--border)));
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 65%, transparent) inset,
+        0 2px 8px color-mix(in srgb, var(--primary) 8%, transparent),
+        0 28px 60px -26px color-mix(in srgb, var(--primary) 42%, transparent);
+      position: relative;
+    }
+    /* Hairline accent at the card's top edge */
+    .auth-glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 8%; right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 85%, transparent), transparent);
+      border-radius: 9999px;
     }
     .auth-top-bar {
       background-color: color-mix(in srgb, var(--background) 80%, transparent);
@@ -290,9 +348,23 @@
       overflow-x: clip;
       background-color: var(--background);
       background-image:
-        radial-gradient(ellipse 65% 50% at 8% 6%, color-mix(in srgb, var(--primary) 13%, transparent) 0%, transparent 62%),
-        radial-gradient(ellipse 52% 45% at 94% 85%, color-mix(in srgb, var(--success) 12%, transparent) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 34% at 82% 14%, color-mix(in srgb, var(--chart-5) 10%, transparent) 0%, transparent 58%);
+        radial-gradient(ellipse 60% 45% at 4% 0%, color-mix(in srgb, var(--primary) 16%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 48% 40% at 98% 96%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 38% 30% at 88% 6%, color-mix(in srgb, var(--primary) 10%, transparent) 0%, transparent 56%),
+        linear-gradient(180deg, color-mix(in srgb, var(--background) 92%, var(--primary) 8%) 0%, var(--background) 55%);
+    }
+    .app-bg-scene::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--primary) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--primary) 6%, transparent) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+      mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 75%);
+      opacity: 0.7;
     }
 
     /* Icon tile */
@@ -366,12 +438,60 @@
       border: 1px solid color-mix(in srgb, var(--success) 26%, transparent);
     }
 
-    /* Profile cover gradient */
+    /* Profile cover gradient — violet → lavender with lime flare */
     .profile-cover {
       background:
-        radial-gradient(ellipse 70% 100% at 15% 20%, color-mix(in srgb, var(--primary) 22%, transparent) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 100% at 88% 80%, color-mix(in srgb, var(--success) 18%, transparent) 0%, transparent 65%),
-        linear-gradient(135deg, color-mix(in srgb, var(--content) 95%, var(--primary) 5%), color-mix(in srgb, var(--card) 92%, var(--chart-5) 8%));
+        radial-gradient(ellipse 70% 110% at 12% 20%, color-mix(in srgb, var(--primary) 46%, transparent) 0%, transparent 66%),
+        radial-gradient(ellipse 55% 100% at 90% 82%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, transparent 62%),
+        linear-gradient(135deg, color-mix(in srgb, var(--primary) 62%, #241A4A) 0%, color-mix(in srgb, var(--primary) 34%, var(--content)) 58%, color-mix(in srgb, var(--content) 88%, var(--accent) 12%) 100%);
+    }
+
+    /* Hero headline gradient — violet → deep violet, lime accent word */
+    .hero-title-grad {
+      background: linear-gradient(118deg, var(--foreground) 0%, var(--primary) 46%, color-mix(in srgb, var(--primary) 66%, var(--accent) 34%) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    html[data-user-theme="dark"] .hero-title-grad {
+      background: linear-gradient(118deg, #F0E9FF 0%, #C9B8F5 48%, #D2F24B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-user-theme="light"]) .hero-title-grad {
+        background: linear-gradient(118deg, #F0E9FF 0%, #C9B8F5 48%, #D2F24B 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+
+    /* Pill badge above hero */
+    .hero-pill {
+      background: color-mix(in srgb, var(--card) 78%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--primary) 60%, transparent);
+    }
+
+    /* Metric tile on landing page */
+    .metric-tile {
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border));
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .metric-tile:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+      box-shadow: 0 16px 34px -22px color-mix(in srgb, var(--primary) 65%, transparent);
     }
 
     /* Interactive surfaces */
@@ -385,14 +505,23 @@
     }
 
     .btn-primary {
-      background-color: var(--primary);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 88%, #ffffff 12%) 0%, var(--primary) 55%, color-mix(in srgb, var(--primary) 84%, #000000 16%) 100%);
       color: var(--primary-foreground);
-      border: 1px solid color-mix(in srgb, var(--foreground) 35%, transparent);
-      transition: opacity 140ms ease, transform 100ms ease;
+      border: 1px solid color-mix(in srgb, var(--primary) 70%, var(--foreground) 30%);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 30%, transparent) inset,
+        0 8px 22px -10px color-mix(in srgb, var(--primary) 75%, transparent);
+      transition: box-shadow 160ms ease, transform 120ms ease, filter 160ms ease;
     }
-    .btn-primary:hover { opacity: 0.91; }
-    .btn-primary:active { transform: scale(0.985); }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary:hover {
+      filter: brightness(1.06) saturate(1.05);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 34%, transparent) inset,
+        0 14px 30px -12px color-mix(in srgb, var(--primary) 85%, transparent);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.985); box-shadow: 0 4px 12px -8px color-mix(in srgb, var(--primary) 70%, transparent); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; filter: none; box-shadow: none; }
 
     .btn-secondary {
       background-color: var(--secondary);
@@ -406,12 +535,22 @@
     }
 
     .btn-oauth-github {
-      background-color: var(--foreground);
-      color: var(--background);
-      transition: opacity 140ms ease, transform 100ms ease;
+      background: linear-gradient(135deg, #241A4A 0%, #150E2E 100%);
+      color: #D2F24B;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 14%, transparent) inset,
+        0 12px 28px -14px color-mix(in srgb, var(--primary) 85%, transparent);
+      transition: transform 140ms ease, box-shadow 160ms ease, filter 160ms ease;
     }
-    .btn-oauth-github:hover { opacity: 0.9; }
-    .btn-oauth-github:active { transform: scale(0.99); }
+    .btn-oauth-github:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #ffffff 18%, transparent) inset,
+        0 18px 38px -16px color-mix(in srgb, var(--primary) 92%, transparent);
+    }
+    .btn-oauth-github:active { transform: translateY(0) scale(0.99); }
 
     .btn-oauth-google {
       background-color: var(--card);
@@ -451,16 +590,18 @@
     .btn-success:hover { background-color: color-mix(in srgb, var(--success) 22%, transparent); }
 
     .input-field {
-      background-color: var(--background);
+      background-color: color-mix(in srgb, var(--background) 70%, var(--card) 30%);
       color: var(--foreground);
-      border: 1px solid var(--border);
-      transition: border-color 140ms ease, box-shadow 140ms ease;
+      border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border));
+      transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
     }
     .input-field::placeholder { color: var(--placeholder, var(--muted-foreground)); }
+    .input-field:hover { border-color: color-mix(in srgb, var(--primary) 34%, var(--border)); }
     .input-field:focus {
       outline: none;
+      background-color: var(--card);
       border-color: var(--primary);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent), 0 6px 18px -14px color-mix(in srgb, var(--primary) 70%, transparent);
     }
 
     .tab-btn {
@@ -617,7 +758,10 @@
       'arrow-left': '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
       'arrow-down': '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
       'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
-      'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>'
+      'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      'play': '<polygon points="6 4 20 12 6 20 6 4"/>',
+      'heart': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+      'trending-up': '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>'
     };
 
     function icon(name, size = 15, cls = '') {
@@ -1921,8 +2065,10 @@
       return `
         <div class="auth-bg-layer" aria-hidden="true">
           <div class="auth-bg-dots"></div>
+          <div class="auth-top-glow"></div>
           <div class="auth-bg-orb auth-bg-orb-1"></div>
           <div class="auth-bg-orb auth-bg-orb-2"></div>
+          <div class="auth-bg-orb auth-bg-orb-3"></div>
         </div>
       `;
     }
@@ -1970,11 +2116,11 @@
               <!-- Left Hero Copy -->
               <div class="lg:col-span-7 space-y-6 pt-1 lg:pt-4 animate-in">
                 <div class="space-y-4">
-                  <div class="inline-flex items-center gap-2 text-xs font-medium text-[var(--primary)]">
-                    ${icon('git-merge', 15)}
-                    <span>Skill-Based Open-Source Collaboration Platform</span>
+                  <div class="hero-pill inline-flex items-center gap-2 text-xs font-semibold text-[var(--primary)] rounded-full pl-2.5 pr-3.5 py-1.5">
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--accent); color: #150E2E;">${icon('git-merge', 12)}</span>
+                    <span>Skill-Based Open-Source Collaboration</span>
                   </div>
-                  <h1 class="text-3xl sm:text-[42px] font-bold tracking-tight leading-[1.12] text-[var(--foreground)]">
+                  <h1 class="text-3xl sm:text-[46px] font-bold tracking-tight leading-[1.08] hero-title-grad">
                     Ship open-source software with developers who fit your stack.
                   </h1>
                   <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-xl">
@@ -1984,33 +2130,36 @@
 
                 <!-- Hero Actions -->
                 <div class="flex flex-wrap items-center gap-3">
-                  <button type="button" onclick="startOAuthLogin('user', 'GitHub')" class="btn-oauth-github rounded-xl px-5 py-3 text-[13px] font-medium flex items-center gap-2.5 shadow-sm">
+                  <button type="button" onclick="startOAuthLogin('user', 'GitHub')" class="btn-oauth-github rounded-xl px-5 py-3 text-[13px] font-semibold flex items-center gap-2.5">
                     ${GITHUB_ICON}
                     <span>Start with GitHub</span>
                     ${icon('arrow-right', 14)}
                   </button>
+                  <button type="button" onclick="scrollToLandingSection('signInCard')" class="btn-secondary rounded-xl px-5 py-3 text-[13px] font-medium flex items-center gap-2">
+                    ${icon('play', 14)} See how it works
+                  </button>
                 </div>
 
                 <!-- Icon-Anchored Community Metrics -->
-                <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-[var(--border)]">
-                  <div class="flex items-start gap-2.5">
+                <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6">
+                  <div class="metric-tile rounded-2xl p-3.5 flex items-start gap-2.5">
                     <span class="icon-tile icon-tile-primary w-9 h-9">${icon('folder-git', 17)}</span>
                     <div>
-                      <div class="text-xl font-bold tabular-nums leading-tight">${activeRepos.length}</div>
+                      <div class="text-xl font-bold tabular-nums leading-tight text-[var(--primary)]">${activeRepos.length}</div>
                       <div class="text-xs text-[var(--muted-foreground)]">Active Repos</div>
                     </div>
                   </div>
-                  <div class="flex items-start gap-2.5">
+                  <div class="metric-tile rounded-2xl p-3.5 flex items-start gap-2.5">
                     <span class="icon-tile icon-tile-success w-9 h-9">${icon('users', 17)}</span>
                     <div>
-                      <div class="text-xl font-bold tabular-nums leading-tight">${contributorCount}</div>
+                      <div class="text-xl font-bold tabular-nums leading-tight text-[var(--primary)]">${contributorCount}</div>
                       <div class="text-xs text-[var(--muted-foreground)]">Contributors</div>
                     </div>
                   </div>
-                  <div class="flex items-start gap-2.5">
+                  <div class="metric-tile rounded-2xl p-3.5 flex items-start gap-2.5">
                     <span class="icon-tile icon-tile-cyan w-9 h-9">${icon('tag', 17)}</span>
                     <div>
-                      <div class="text-xl font-bold tabular-nums leading-tight">${skillCount}+</div>
+                      <div class="text-xl font-bold tabular-nums leading-tight text-[var(--primary)]">${skillCount}+</div>
                       <div class="text-xs text-[var(--muted-foreground)]">Tech Skills</div>
                     </div>
                   </div>
@@ -2117,16 +2266,19 @@
 
           </main>
 
-          <footer class="relative z-10 border-t border-[var(--border)] mt-auto">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-              <div class="flex items-center gap-2">
-                ${renderNDLogo(24, 'rounded-md')}
-                <span class="font-semibold text-[var(--foreground)]">NammaDevs</span>
-                <span>Connecting open-source project owners with the right developers.</span>
+          <footer class="relative z-10 border-t border-[var(--border)] mt-auto" style="background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--primary) 7%, transparent));">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+              <div class="flex items-center gap-2.5">
+                ${renderNDLogo(26, 'rounded-md')}
+                <span class="font-bold text-[var(--foreground)]">NammaDevs</span>
+                <span class="hidden sm:inline">Connecting open-source project owners with the right developers.</span>
               </div>
-              <button type="button" onclick="ui.loginTab = ui.loginTab === 'admin' ? 'user' : 'admin'; render(); scrollToLandingSection('signInCard');" class="hover:text-[var(--foreground)] inline-flex items-center gap-1">
-                ${icon('shield', 12)} Switch to ${isAdminTab ? 'Owner & Dev' : 'Moderator'} Portal
-              </button>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5">${icon('heart', 12, 'text-[var(--primary)]')} Built for the open-source community</span>
+                <button type="button" onclick="ui.loginTab = ui.loginTab === 'admin' ? 'user' : 'admin'; render(); scrollToLandingSection('signInCard');" class="hover:text-[var(--foreground)] inline-flex items-center gap-1 transition-colors">
+                  ${icon('shield', 12)} Switch to ${isAdminTab ? 'Owner & Dev' : 'Moderator'} Portal
+                </button>
+              </div>
             </div>
           </footer>
         </div>
